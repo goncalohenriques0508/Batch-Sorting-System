@@ -1,69 +1,79 @@
-# 🔢 Batch Processing & Sorting Algorithms
+# ⚙️ Batch Processing & Sorting System
 
 ## 📌 Descrição
 
-Projeto desenvolvido em Python com foco na implementação de algoritmos de ordenação aplicados ao processamento de dados por batches.
+Projeto desenvolvido em Python focado no processamento de dados em batches e na implementação de algoritmos clássicos de ordenação.
 
-O sistema permite gerar conjuntos de dados em batches, aplicar diferentes métodos de ordenação e validar a consistência, precisão e desempenho dos algoritmos implementados.
+O sistema processa um ficheiro CSV contendo valores numéricos, divide-o em batches de diferentes tamanhos, ordena cada batch alternando entre ordem crescente e decrescente, e calcula os valores mínimos e máximos de cada lote.
+
+Inclui ainda uma análise experimental de desempenho e complexidade temporal dos algoritmos utilizados.
 
 ---
 
 ## 🎯 Objetivos
 
-- Implementar o algoritmo Merge Sort.
-- Comparar ordenação ascendente e descendente.
-- Processar dados em batches de diferentes tamanhos.
-- Validar precisão entre diferentes métodos de ordenação.
-- Avaliar impacto do tamanho do batch no número total de iterações.
+- Implementar algoritmos clássicos de ordenação (Merge Sort, Selection Sort, Bubble Sort).
+- Processar dados em batches de dimensão variável.
+- Comparar desempenho dos algoritmos em diferentes volumes de dados.
+- Implementar uma estrutura de fila baseada em NumPy.
+- Validar precisão e consistência através de testes automatizados.
 
 ---
 
-## 🧱 Estrutura do Projeto
+## 🧱 Arquitetura do Sistema
 
-- `source.py` → Geração e carregamento de dados por batches
-- `main.py` → Implementação da lógica principal e algoritmos de ordenação
-- `target.py` → Processamento/integração do output
-- `testes.py` → Testes funcionais e validação do sistema
+### 📂 source.py
+- Leitura do ficheiro CSV.
+- Gestão do estado da leitura.
+- Geração de batches de dados.
+
+### 🧠 main.py
+- Implementação dos algoritmos de ordenação.
+- Alternância entre ordenação ascendente e descendente.
+- Processamento global dos batches.
+- Medição do tempo de execução.
+- Visualização gráfica do desempenho com Matplotlib.
+
+### 📦 target.py
+- Implementação de uma fila baseada em NumPy.
+- Versão estendida com comportamento de fila circular.
+- Armazenamento dos resultados (batch, mínimo, máximo).
+
+### 🧪 testes.py
+- Validação do tamanho dos batches.
+- Testes de correção da ordenação.
+- Teste de precisão entre métodos de ordenação.
+- Teste da relação entre tamanho do batch e número total de batches.
 
 ---
 
-## ⚙️ Funcionalidades
+## 📊 Análise de Complexidade
 
-- Geração dinâmica de batches de dados
-- Implementação de Merge Sort
-- Ordenação ascendente e descendente
-- Comparação de valores mínimo e máximo
-- Validação de precisão entre métodos
-- Testes automatizados de:
-  - Tamanho do batch
-  - Correção da ordenação
-  - Precisão dos resultados
-  - Relação entre batch size e número total de batches
+A análise experimental demonstra:
 
----
-
-## 🧪 Testes Implementados
-
-- Verificação do tamanho correto do batch
-- Validação da ordenação ascendente e descendente
-- Teste de consistência entre métodos de ordenação
-- Análise do impacto do tamanho do batch no processamento total
+- Merge Sort apresenta crescimento compatível com complexidade O(n log n).
+- Selection Sort apresenta crescimento aproximadamente linear e menos eficiente para grandes volumes.
+- O aumento do tamanho do batch impacta diretamente o tempo de execução.
+- O Merge Sort mostra maior eficiência relativa para grandes conjuntos de dados.
 
 ---
 
 ## 🛠 Tecnologias Utilizadas
 
 - Python
-- Programação Modular
-- Algoritmos de Ordenação (Merge Sort)
+- Pandas
+- NumPy
+- Matplotlib
 
 ---
 
 ## 🧠 Competências Demonstradas
 
-- Implementação de algoritmos clássicos
-- Programação modular
-- Estruturação de testes funcionais
-- Validação de precisão de resultados
-- Análise de desempenho
-- Processamento eficiente de dados em batches
+- Implementação manual de algoritmos clássicos
+- Programação modular orientada a objetos
+- Estruturação de processamento por batches
+- Implementação de fila circular
+- Análise de complexidade temporal
+- Testes automatizados
+- Avaliação experimental de desempenho
+- Visualização de resultados
